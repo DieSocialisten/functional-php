@@ -22,7 +22,7 @@ use Functional\Exceptions\InvalidArgumentException;
  * @return mixed
  * @no-named-arguments
  */
-function with($value, callable $callback, $invokeValue = true, $default = null)
+function with($value, ?callable $callback, $invokeValue = true, $default = null)
 {
     InvalidArgumentException::assertCallback($callback, __FUNCTION__, 2);
 
