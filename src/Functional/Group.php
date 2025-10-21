@@ -30,6 +30,10 @@ function group($collection, callable $callback)
     foreach ($collection as $index => $element) {
         $groupKey = $callback($element, $index, $collection);
 
+        if (is_float($groupKey)) {
+            $groupKey = (int) $groupKey;
+        }
+
         InvalidArgumentException::assertValidArrayKey($groupKey, __FUNCTION__);
 
         if (!isset($groups[$groupKey])) {
